@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    /* Terapkan tema tersimpan sebelum render agar tidak berkedip */
+    (function () {
+      try {
+        var t = localStorage.getItem('nn_theme');
+        if (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) t = 'dark';
+        document.documentElement.setAttribute('data-theme', t || 'light');
+      } catch (e) {}
+    })();
+  </script>
+  <title>Kategori Berita - NUSANTARA NEWS</title>
+  <meta name="description" content="Daftar berita berdasarkan kategori di NUSANTARA NEWS.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,700;1,6..72,400&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/tailwind.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="site-body" data-page="kategori">
+
+  <a href="#konten-utama" class="skip-link">Langsung ke konten utama</a>
+
+  <header class="site-header">
+    <div class="topbar">
+      <div class="container-site flex items-center justify-between gap-4">
+        <time class="topbar__date" datetime="2026-11-30">Senin, 30 November 2026</time>
+        <div class="flex items-center gap-4">
+          <a href="pencarian.html?bookmark=1" class="topbar__link" id="bookmark-link">
+            Tersimpan <span class="bookmark-count" id="bookmark-count" aria-label="jumlah berita tersimpan">0</span>
+          </a>
+          <button type="button" class="topbar__link" id="theme-toggle" aria-pressed="false">
+            <span id="theme-toggle-label">Mode gelap</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="masthead">
+      <div class="container-site flex items-center justify-between gap-4">
+        <button type="button" class="icon-btn lg:hidden" id="menu-toggle"
+                aria-expanded="false" aria-controls="mobile-menu" aria-label="Buka menu navigasi">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M3 6h18M3 12h18M3 18h18"/>
+          </svg>
+        </button>
+
+        <a href="index.html" class="logo" aria-label="NUSANTARA NEWS, ke beranda">
+          <span class="logo__mark">NUSANTARA</span><span class="logo__sub">NEWS</span>
+        </a>
+
+        <button type="button" class="icon-btn" id="search-toggle"
+                aria-expanded="false" aria-controls="search-panel" aria-label="Buka pencarian">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <nav class="nav-primary hidden lg:block" aria-label="Kategori berita">
+      <ul class="container-site flex items-center gap-1">
+        <li><a href="index.html" class="nav-primary__link">Beranda</a></li>
+        <li><a href="kategori.html?kategori=nasional" class="nav-primary__link">Nasional</a></li>
+        <li><a href="kategori.html?kategori=politik" class="nav-primary__link">Politik</a></li>
+        <li><a href="kategori.html?kategori=ekonomi" class="nav-primary__link">Ekonomi</a></li>
+        <li><a href="kategori.html?kategori=teknologi" class="nav-primary__link">Teknologi</a></li>
+        <li><a href="kategori.html?kategori=olahraga" class="nav-primary__link">Olahraga</a></li>
+        <li><a href="kategori.html?kategori=lifestyle" class="nav-primary__link">Lifestyle</a></li>
+        <li><a href="kategori.html?kategori=pendidikan" class="nav-primary__link">Pendidikan</a></li>
+        <li><a href="kategori.html?kategori=daerah" class="nav-primary__link">Daerah</a></li>
+      </ul>
+    </nav>
+
+    <!-- Panel pencarian -->
+    <div class="search-panel" id="search-panel" hidden>
+      <div class="container-site">
+        <form action="pencarian.html" method="get" role="search" class="search-form">
+          <label for="search-input" class="sr-only">Cari berita</label>
+          <input type="search" id="search-input" name="q" class="search-form__input"
+                 placeholder="Cari judul, kategori, atau topik berita" autocomplete="off">
+          <button type="submit" class="btn-red">Cari</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Menu mobile -->
+    <nav class="mobile-menu lg:hidden" id="mobile-menu" aria-label="Menu navigasi" hidden>
+      <ul class="container-site">
+        <li><a href="index.html" class="mobile-menu__link">Beranda</a></li>
+        <li><a href="kategori.html?kategori=nasional" class="mobile-menu__link">Nasional</a></li>
+        <li><a href="kategori.html?kategori=politik" class="mobile-menu__link">Politik</a></li>
+        <li><a href="kategori.html?kategori=ekonomi" class="mobile-menu__link">Ekonomi</a></li>
+        <li><a href="kategori.html?kategori=teknologi" class="mobile-menu__link">Teknologi</a></li>
+        <li><a href="kategori.html?kategori=olahraga" class="mobile-menu__link">Olahraga</a></li>
+        <li><a href="kategori.html?kategori=lifestyle" class="mobile-menu__link">Lifestyle</a></li>
+        <li><a href="kategori.html?kategori=pendidikan" class="mobile-menu__link">Pendidikan</a></li>
+        <li><a href="kategori.html?kategori=daerah" class="mobile-menu__link">Daerah</a></li>
+        <li><a href="tentang.html" class="mobile-menu__link">Tentang kami</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="konten-utama" class="container-site page-main">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="index.html">Beranda</a></li>
+        <li aria-current="page" id="crumb-current">Kategori</li>
+      </ol>
+    </nav>
+
+    <header class="page-head">
+      <h1 class="page-title" id="kategori-title">Semua berita</h1>
+      <p class="page-desc" id="kategori-desc"></p>
+      <p class="meta" id="kategori-count"></p>
+    </header>
+
+    <nav class="filter-bar" id="kategori-tabs" aria-label="Pilih kategori"></nav>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 mt-8">
+      <section class="lg:col-span-8" aria-label="Daftar berita">
+        <noscript><p class="empty-state">Halaman ini membutuhkan JavaScript untuk menampilkan berita. Aktifkan JavaScript di browser Anda.</p></noscript>
+        <div id="kategori-lead"></div>
+        <div id="kategori-list" class="latest-list" aria-live="polite"></div>
+        <div class="load-more">
+          <button type="button" id="load-more" class="btn-outline">Tampilkan lebih banyak</button>
+        </div>
+      </section>
+        <aside class="lg:col-span-4 sidebar" aria-labelledby="judul-populer">
+          <section>
+            <h2 class="section-title" id="judul-populer">Paling banyak dibaca</h2>
+            <ol class="popular-list" id="popular-list"></ol>
+          </section>
+        </aside>
+    </div>
+  </main>
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="site-footer">
+    <div class="container-site">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+        <div class="md:col-span-5">
+          <a href="index.html" class="logo logo--footer" aria-label="NUSANTARA NEWS, ke beranda">
+            <span class="logo__mark">NUSANTARA</span><span class="logo__sub">NEWS</span>
+          </a>
+          <p class="footer-text">Portal berita independen yang menyajikan kabar dari Sabang sampai Merauke dengan data yang dicek dan bahasa yang mudah dipahami.</p>
+        </div>
+        <nav class="md:col-span-4" aria-label="Kategori di footer">
+          <h2 class="footer-title">Kategori</h2>
+          <ul class="footer-links footer-links--cols">
+            <li><a href="kategori.html?kategori=nasional">Nasional</a></li>
+            <li><a href="kategori.html?kategori=politik">Politik</a></li>
+            <li><a href="kategori.html?kategori=ekonomi">Ekonomi</a></li>
+            <li><a href="kategori.html?kategori=teknologi">Teknologi</a></li>
+            <li><a href="kategori.html?kategori=olahraga">Olahraga</a></li>
+            <li><a href="kategori.html?kategori=lifestyle">Lifestyle</a></li>
+            <li><a href="kategori.html?kategori=pendidikan">Pendidikan</a></li>
+            <li><a href="kategori.html?kategori=daerah">Daerah</a></li>
+          </ul>
+        </nav>
+        <nav class="md:col-span-3" aria-label="Tautan perusahaan">
+          <h2 class="footer-title">NUSANTARA NEWS</h2>
+          <ul class="footer-links">
+            <li><a href="tentang.html">Tentang kami</a></li>
+            <li><a href="pencarian.html">Cari berita</a></li>
+            <li><a href="pencarian.html?bookmark=1">Berita tersimpan</a></li>
+          </ul>
+        </nav>
+      </div>
+      <p class="footer-copy">&copy; 2026 NUSANTARA NEWS. Berita dirangkum dari ANTARA, Okezone, iNews, dan InfoBDG (28–30 November 2026) untuk keperluan tugas. Hak cipta teks dan foto asli ada pada media sumber.</p>
+    </div>
+  </footer>
+
+  <!-- Tombol kembali ke atas -->
+  <button type="button" class="back-to-top" id="back-to-top" aria-label="Kembali ke atas halaman" hidden>
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  </button>
+
+
+  <script src="js/app.js" defer></script>
+</body>
+</html>

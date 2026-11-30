@@ -1,0 +1,1204 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("nn_theme");
+          if (
+            !t &&
+            window.matchMedia &&
+            window.matchMedia("(prefers-color-scheme: dark)").matches
+          )
+            t = "dark";
+          document.documentElement.setAttribute("data-theme", t || "light");
+        } catch (e) {}
+      })();
+    </script>
+    <title>NUSANTARA NEWS - Kabar Terkini dari Seluruh Indonesia</title>
+    <meta
+      name="description"
+      content="NUSANTARA NEWS menyajikan berita nasional, politik, ekonomi, teknologi, olahraga, lifestyle, pendidikan, dan daerah dari seluruh Indonesia."
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,700;1,6..72,400&family=Public+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="css/tailwind.css" />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body class="site-body" data-page="home">
+    <a href="#konten-utama" class="skip-link">Langsung ke konten utama</a>
+
+    <!-- ===================== HEADER ===================== -->
+    <header class="site-header">
+      <div class="topbar">
+        <div class="container-site flex items-center justify-between gap-4">
+          <time class="topbar__date" datetime="2026-11-30"
+            >Senin, 30 November 2026</time
+          >
+          <div class="flex items-center gap-4">
+            <a
+              href="pencarian.html?bookmark=1"
+              class="topbar__link"
+              id="bookmark-link"
+            >
+              Tersimpan
+              <span
+                class="bookmark-count"
+                id="bookmark-count"
+                aria-label="jumlah berita tersimpan"
+                >0</span
+              >
+            </a>
+            <button
+              type="button"
+              class="topbar__link"
+              id="theme-toggle"
+              aria-pressed="false"
+            >
+              <span id="theme-toggle-label">Mode gelap</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="masthead">
+        <div class="container-site flex items-center justify-between gap-4">
+          <button
+            type="button"
+            class="icon-btn lg:hidden"
+            id="menu-toggle"
+            aria-expanded="false"
+            aria-controls="mobile-menu"
+            aria-label="Buka menu navigasi"
+          >
+            <svg
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              aria-hidden="true"
+            >
+              <path d="M3 6h18M3 12h18M3 18h18" />
+            </svg>
+          </button>
+
+          <a
+            href="index.html"
+            class="logo"
+            aria-label="NUSANTARA NEWS, ke beranda"
+          >
+            <span class="logo__mark">NUSANTARA</span
+            ><span class="logo__sub">NEWS</span>
+          </a>
+
+          <button
+            type="button"
+            class="icon-btn"
+            id="search-toggle"
+            aria-expanded="false"
+            aria-controls="search-panel"
+            aria-label="Buka pencarian"
+          >
+            <svg
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              aria-hidden="true"
+            >
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-3.5-3.5" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <nav class="nav-primary hidden lg:block" aria-label="Kategori berita">
+        <ul class="container-site flex items-center gap-1">
+          <li>
+            <a
+              href="index.html"
+              class="nav-primary__link is-active"
+              aria-current="page"
+              >Beranda</a
+            >
+          </li>
+          <li>
+            <a href="kategori.html?kategori=nasional" class="nav-primary__link"
+              >Nasional</a
+            >
+          </li>
+          <li>
+            <a href="kategori.html?kategori=politik" class="nav-primary__link"
+              >Politik</a
+            >
+          </li>
+          <li>
+            <a href="kategori.html?kategori=ekonomi" class="nav-primary__link"
+              >Ekonomi</a
+            >
+          </li>
+          <li>
+            <a href="kategori.html?kategori=teknologi" class="nav-primary__link"
+              >Teknologi</a
+            >
+          </li>
+          <li>
+            <a href="kategori.html?kategori=olahraga" class="nav-primary__link"
+              >Olahraga</a
+            >
+          </li>
+          <li>
+            <a href="kategori.html?kategori=lifestyle" class="nav-primary__link"
+              >Lifestyle</a
+            >
+          </li>
+          <li>
+            <a
+              href="kategori.html?kategori=pendidikan"
+              class="nav-primary__link"
+              >Pendidikan</a
+            >
+          </li>
+          <li>
+            <a href="kategori.html?kategori=daerah" class="nav-primary__link"
+              >Daerah</a
+            >
+          </li>
+        </ul>
+      </nav>
+
+      <!-- Panel pencarian -->
+      <div class="search-panel" id="search-panel" hidden>
+        <div class="container-site">
+          <form
+            action="pencarian.html"
+            method="get"
+            role="search"
+            class="search-form"
+          >
+            <label for="search-input" class="sr-only">Cari berita</label>
+            <input
+              type="search"
+              id="search-input"
+              name="q"
+              class="search-form__input"
+              placeholder="Cari judul, kategori, atau topik berita"
+              autocomplete="off"
+            />
+            <button type="submit" class="btn-red">Cari</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Menu mobile -->
+      <nav
+        class="mobile-menu lg:hidden"
+        id="mobile-menu"
+        aria-label="Menu navigasi"
+        hidden
+      >
+        <ul class="container-site">
+          <li><a href="index.html" class="mobile-menu__link">Beranda</a></li>
+          <li>
+            <a href="kategori.html?kategori=nasional" class="mobile-menu__link"
+              >Nasional</a
+            >
+          </li>
+          <li>
+            <a href="kategori.html?kategori=politik" class="mobile-menu__link"
+              >Politik</a
+            >
+          </li>
+          <li>
+            <a href="kategori.html?kategori=ekonomi" class="mobile-menu__link"
+              >Ekonomi</a
+            >
+          </li>
+          <li>
+            <a href="kategori.html?kategori=teknologi" class="mobile-menu__link"
+              >Teknologi</a
+            >
+          </li>
+          <li>
+            <a href="kategori.html?kategori=olahraga" class="mobile-menu__link"
+              >Olahraga</a
+            >
+          </li>
+          <li>
+            <a href="kategori.html?kategori=lifestyle" class="mobile-menu__link"
+              >Lifestyle</a
+            >
+          </li>
+          <li>
+            <a
+              href="kategori.html?kategori=pendidikan"
+              class="mobile-menu__link"
+              >Pendidikan</a
+            >
+          </li>
+          <li>
+            <a href="kategori.html?kategori=daerah" class="mobile-menu__link"
+              >Daerah</a
+            >
+          </li>
+          <li>
+            <a href="tentang.html" class="mobile-menu__link">Tentang kami</a>
+          </li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- ===================== KONTEN UTAMA ===================== -->
+    <main id="konten-utama">
+      <!-- ---------- Headline ---------- -->
+      <section
+        class="container-site section-hero"
+        aria-labelledby="judul-headline"
+      >
+        <h1 class="sr-only">NUSANTARA NEWS, berita terkini Indonesia</h1>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
+          <!-- Berita utama -->
+          <article
+            class="lead-story lg:col-span-8"
+            data-id="1"
+            data-kategori="nasional"
+          >
+            <a href="berita.html?id=1" class="lead-story__media block">
+              <img
+                src="assets/images/berita-01-banjir-cilacap.jpg"
+                alt="Pejabat BNPB memaparkan data banjir Cilacap dalam konferensi pers daring"
+                class="w-full h-full object-cover"
+                width="1400"
+                height="788"
+                fetchpriority="high"
+              />
+            </a>
+            <div class="lead-story__body">
+              <p class="kicker">
+                <a href="kategori.html?kategori=nasional">Nasional</a>
+              </p>
+              <h2 class="lead-story__title" id="judul-headline">
+                <a href="berita.html?id=1"
+                  >BNPB: 2.505 KK Terdampak Banjir di Cilacap, 471 Jiwa
+                  Mengungsi</a
+                >
+              </h2>
+              <p class="lead-story__desc">
+                Banjir akibat hujan lebat sejak 27 November merendam enam
+                kecamatan di Kabupaten Cilacap, Jawa Tengah.
+              </p>
+              <div class="meta">
+                <span>M. Riezko Bima Elko Prasetyo</span>
+                <time datetime="2026-11-30T17:44">30 Nov 2026, 17.44 WIB</time>
+                <span>3 menit baca</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Berita pendukung -->
+          <aside class="lg:col-span-4" aria-labelledby="judul-pendukung">
+            <h2 class="section-title" id="judul-pendukung">Sorotan hari ini</h2>
+            <ul class="support-list">
+              <li class="support-item" data-id="2" data-kategori="politik">
+                <p class="kicker">
+                  <a href="kategori.html?kategori=politik">Politik</a>
+                </p>
+                <h3 class="support-item__title">
+                  <a href="berita.html?id=2"
+                    >Baleg DPR Setujui RUU Masyarakat Adat Jadi Usul Inisiatif
+                    DPR</a
+                  >
+                </h3>
+                <div class="meta">
+                  <time datetime="2026-11-30T15:38">3 jam lalu</time>
+                </div>
+              </li>
+              <li class="support-item" data-id="3" data-kategori="ekonomi">
+                <p class="kicker">
+                  <a href="kategori.html?kategori=ekonomi">Ekonomi</a>
+                </p>
+                <h3 class="support-item__title">
+                  <a href="berita.html?id=3"
+                    >Kemenkeu Yakin Ekonomi Indonesia 2026 Tumbuh 5,5–5,6
+                    Persen</a
+                  >
+                </h3>
+                <div class="meta">
+                  <time datetime="2026-11-30T14:53">4 jam lalu</time>
+                </div>
+              </li>
+              <li class="support-item" data-id="4" data-kategori="pendidikan">
+                <p class="kicker">
+                  <a href="kategori.html?kategori=pendidikan">Pendidikan</a>
+                </p>
+                <h3 class="support-item__title">
+                  <a href="berita.html?id=4"
+                    >Kemenag Buka Seleksi 5.840 Formasi CPNS Dosen di 76 Kampus
+                    Keagamaan Negeri</a
+                  >
+                </h3>
+                <div class="meta">
+                  <time datetime="2026-11-30T16:28">3 jam lalu</time>
+                </div>
+              </li>
+              <li class="support-item" data-id="5" data-kategori="daerah">
+                <p class="kicker">
+                  <a href="kategori.html?kategori=daerah">Daerah</a>
+                </p>
+                <h3 class="support-item__title">
+                  <a href="berita.html?id=5"
+                    >Polisi Amankan 172 Orang Usai Kerusuhan di Polresta Malang
+                    Kota</a
+                  >
+                </h3>
+                <div class="meta">
+                  <time datetime="2026-11-30T00:10">30 Nov 2026</time>
+                </div>
+              </li>
+            </ul>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ---------- Terbaru + Sidebar ---------- -->
+      <div class="container-site">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
+          <!-- Kolom utama: berita terbaru -->
+          <section class="lg:col-span-8" aria-labelledby="judul-terbaru">
+            <div class="section-head">
+              <h2 class="section-title" id="judul-terbaru">Berita terbaru</h2>
+              <a href="pencarian.html" class="link-more">Lihat semua berita</a>
+            </div>
+
+            <!-- Filter kategori (dikendalikan js/app.js) -->
+            <div
+              class="filter-bar"
+              role="group"
+              aria-label="Filter berita berdasarkan kategori"
+            >
+              <button
+                type="button"
+                class="filter-btn is-active"
+                data-filter="semua"
+                aria-pressed="true"
+              >
+                Semua
+              </button>
+              <button
+                type="button"
+                class="filter-btn"
+                data-filter="nasional"
+                aria-pressed="false"
+              >
+                Nasional
+              </button>
+              <button
+                type="button"
+                class="filter-btn"
+                data-filter="politik"
+                aria-pressed="false"
+              >
+                Politik
+              </button>
+              <button
+                type="button"
+                class="filter-btn"
+                data-filter="ekonomi"
+                aria-pressed="false"
+              >
+                Ekonomi
+              </button>
+              <button
+                type="button"
+                class="filter-btn"
+                data-filter="teknologi"
+                aria-pressed="false"
+              >
+                Teknologi
+              </button>
+              <button
+                type="button"
+                class="filter-btn"
+                data-filter="olahraga"
+                aria-pressed="false"
+              >
+                Olahraga
+              </button>
+              <button
+                type="button"
+                class="filter-btn"
+                data-filter="lifestyle"
+                aria-pressed="false"
+              >
+                Lifestyle
+              </button>
+              <button
+                type="button"
+                class="filter-btn"
+                data-filter="pendidikan"
+                aria-pressed="false"
+              >
+                Pendidikan
+              </button>
+              <button
+                type="button"
+                class="filter-btn"
+                data-filter="daerah"
+                aria-pressed="false"
+              >
+                Daerah
+              </button>
+            </div>
+
+            <div id="latest-list" class="latest-list" aria-live="polite">
+              <article
+                class="row-story row-story--text"
+                data-id="14"
+                data-kategori="ekonomi"
+              >
+                <div class="row-story__body">
+                  <p class="kicker">
+                    <a href="kategori.html?kategori=ekonomi">Ekonomi</a>
+                  </p>
+                  <h3 class="row-story__title">
+                    <a href="berita.html?id=14"
+                      >LPS Siapkan 101 Personel untuk Program Penjaminan Polis
+                      Asuransi</a
+                    >
+                  </h3>
+                  <p class="row-story__desc">
+                    Program ditargetkan berjalan pada pertengahan 2027;
+                    undang-undang mewajibkan pelaksanaannya paling lambat
+                    Januari 2028.
+                  </p>
+                  <div class="meta">
+                    <span>Aria Ananda</span
+                    ><time datetime="2026-11-30T17:44">1 jam lalu</time>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  class="bookmark-btn"
+                  data-bookmark-id="14"
+                  aria-pressed="false"
+                  aria-label="Simpan berita: LPS Siapkan 101 Personel untuk Program Penjaminan Polis Asuransi"
+                >
+                  <svg
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    aria-hidden="true"
+                  >
+                    <path d="M6 3h12v18l-6-4-6 4z" />
+                  </svg>
+                </button>
+              </article>
+
+              <article
+                class="row-story"
+                data-id="24"
+                data-kategori="pendidikan"
+              >
+                <a href="berita.html?id=24" class="row-story__media">
+                  <img
+                    src="assets/images/berita-24-perundungan-smpn23-makassar.jpg"
+                    alt="Kapolrestabes Makassar menjawab pertanyaan wartawan soal kasus perundungan"
+                    class="w-full h-full object-cover"
+                    width="600"
+                    height="400"
+                    loading="lazy"
+                  />
+                </a>
+                <div class="row-story__body">
+                  <p class="kicker">
+                    <a href="kategori.html?kategori=pendidikan">Pendidikan</a>
+                  </p>
+                  <h3 class="row-story__title">
+                    <a href="berita.html?id=24"
+                      >Polisi Dalami Dugaan Perundungan terhadap Siswa SMPN 23
+                      Makassar</a
+                    >
+                  </h3>
+                  <p class="row-story__desc">
+                    Korban mengalami luka akibat tendangan di perut dan pukulan
+                    saat masa orientasi sekolah.
+                  </p>
+                  <div class="meta">
+                    <span>M Darwin Fatir</span
+                    ><time datetime="2026-11-30T17:41">1 jam lalu</time>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  class="bookmark-btn"
+                  data-bookmark-id="24"
+                  aria-pressed="false"
+                  aria-label="Simpan berita: Polisi Dalami Dugaan Perundungan terhadap Siswa SMPN 23 Makassar"
+                >
+                  <svg
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    aria-hidden="true"
+                  >
+                    <path d="M6 3h12v18l-6-4-6 4z" />
+                  </svg>
+                </button>
+              </article>
+
+              <article
+                class="row-story row-story--text"
+                data-id="23"
+                data-kategori="politik"
+              >
+                <div class="row-story__body">
+                  <p class="kicker">
+                    <a href="kategori.html?kategori=politik">Politik</a>
+                  </p>
+                  <h3 class="row-story__title">
+                    <a href="berita.html?id=23"
+                      >Wakil Ketua MPR: Pembahasan RUU Energi Baru dan
+                      Terbarukan Capai 90 Persen</a
+                    >
+                  </h3>
+                  <p class="row-story__desc">
+                    Satu hal yang masih dibahas untuk disepakati adalah pasal
+                    sewa jaringan.
+                  </p>
+                  <div class="meta">
+                    <span>Putu Indah Savitri</span
+                    ><time datetime="2026-11-30T17:26">2 jam lalu</time>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  class="bookmark-btn"
+                  data-bookmark-id="23"
+                  aria-pressed="false"
+                  aria-label="Simpan berita: Wakil Ketua MPR: Pembahasan RUU Energi Baru dan Terbarukan Capai 90 Persen"
+                >
+                  <svg
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    aria-hidden="true"
+                  >
+                    <path d="M6 3h12v18l-6-4-6 4z" />
+                  </svg>
+                </button>
+              </article>
+
+              <article class="row-story" data-id="8" data-kategori="lifestyle">
+                <a href="berita.html?id=8" class="row-story__media">
+                  <img
+                    src="assets/images/berita-08-men-of-fajr.jpg"
+                    alt="Ilustrasi anak laki-laki berjalan bersama menuju masjid saat subuh"
+                    class="w-full h-full object-cover"
+                    width="600"
+                    height="400"
+                    loading="lazy"
+                  />
+                </a>
+                <div class="row-story__body">
+                  <p class="kicker">
+                    <a href="kategori.html?kategori=lifestyle">Lifestyle</a>
+                  </p>
+                  <h3 class="row-story__title">
+                    <a href="berita.html?id=8"
+                      >Tren &quot;Men of Fajr&quot; Viral, Anak Muda Ramai-Ramai
+                      Salat Subuh Berjamaah di Masjid</a
+                    >
+                  </h3>
+                  <p class="row-story__desc">
+                    Video anak laki-laki dan remaja berjalan bersama ke masjid
+                    untuk salat Subuh menuai respons positif warganet.
+                  </p>
+                  <div class="meta">
+                    <span>Muhammad Sukardi</span
+                    ><time datetime="2026-11-30T16:27">3 jam lalu</time>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  class="bookmark-btn"
+                  data-bookmark-id="8"
+                  aria-pressed="false"
+                  aria-label='Simpan berita: Tren "Men of Fajr" Viral, Anak Muda Ramai-Ramai Salat Subuh Berjamaah di Masjid'
+                >
+                  <svg
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    aria-hidden="true"
+                  >
+                    <path d="M6 3h12v18l-6-4-6 4z" />
+                  </svg>
+                </button>
+              </article>
+
+              <article class="row-story" data-id="7" data-kategori="olahraga">
+                <a href="berita.html?id=7" class="row-story__media">
+                  <img
+                    src="assets/images/berita-07-fifa-dana-sepak-bola.jpg"
+                    alt="Kantor FIFA di Jakarta"
+                    class="w-full h-full object-cover"
+                    width="600"
+                    height="400"
+                    loading="lazy"
+                  />
+                </a>
+                <div class="row-story__body">
+                  <p class="kicker">
+                    <a href="kategori.html?kategori=olahraga">Olahraga</a>
+                  </p>
+                  <h3 class="row-story__title">
+                    <a href="berita.html?id=7"
+                      >FIFA Kucurkan Rp204 Miliar untuk Sepak Bola Indonesia
+                      pada 2023–2026</a
+                    >
+                  </h3>
+                  <p class="row-story__desc">
+                    Dana sekitar 11,1 juta dolar AS itu antara lain untuk Pusat
+                    Latihan Nasional PSSI di IKN, pembinaan usia muda, dan sepak
+                    bola putri.
+                  </p>
+                  <div class="meta">
+                    <span>Zaro Ezza Syachniar</span
+                    ><time datetime="2026-11-30T15:49">3 jam lalu</time>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  class="bookmark-btn"
+                  data-bookmark-id="7"
+                  aria-pressed="false"
+                  aria-label="Simpan berita: FIFA Kucurkan Rp204 Miliar untuk Sepak Bola Indonesia pada 2023–2026"
+                >
+                  <svg
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    aria-hidden="true"
+                  >
+                    <path d="M6 3h12v18l-6-4-6 4z" />
+                  </svg>
+                </button>
+              </article>
+
+              <article class="row-story" data-id="15" data-kategori="teknologi">
+                <a href="berita.html?id=15" class="row-story__media">
+                  <img
+                    src="assets/images/berita-15-bakti-satria1-sumatera.jpg"
+                    alt="Pekerja menyelesaikan antena stasiun bumi satelit di Aceh Besar"
+                    class="w-full h-full object-cover"
+                    width="600"
+                    height="400"
+                    loading="lazy"
+                  />
+                </a>
+                <div class="row-story__body">
+                  <p class="kicker">
+                    <a href="kategori.html?kategori=teknologi">Teknologi</a>
+                  </p>
+                  <h3 class="row-story__title">
+                    <a href="berita.html?id=15"
+                      >BAKTI: Internet Satelit SATRIA-1 Jaga Konektivitas
+                      Wilayah Pascabencana Sumatera</a
+                    >
+                  </h3>
+                  <p class="row-story__desc">
+                    Sebanyak 621 lokasi akses internet tersedia di wilayah
+                    terdampak banjir di Aceh, Sumatera Utara, dan Sumatera
+                    Barat.
+                  </p>
+                  <div class="meta">
+                    <span>Livia Kristianti</span
+                    ><time datetime="2026-11-30T15:46">3 jam lalu</time>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  class="bookmark-btn"
+                  data-bookmark-id="15"
+                  aria-pressed="false"
+                  aria-label="Simpan berita: BAKTI: Internet Satelit SATRIA-1 Jaga Konektivitas Wilayah Pascabencana Sumatera"
+                >
+                  <svg
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    aria-hidden="true"
+                  >
+                    <path d="M6 3h12v18l-6-4-6 4z" />
+                  </svg>
+                </button>
+              </article>
+            </div>
+
+            <p class="empty-state" id="latest-empty" hidden>
+              Belum ada berita terbaru untuk kategori ini. Pilih kategori lain
+              atau kembali ke Semua.
+            </p>
+          </section>
+
+          <!-- Sidebar -->
+          <aside class="lg:col-span-4 sidebar" aria-label="Sidebar">
+            <section aria-labelledby="judul-populer">
+              <h2 class="section-title" id="judul-populer">
+                Paling banyak dibaca
+              </h2>
+              <ol class="popular-list" id="popular-list">
+                <li class="popular-item" data-id="5">
+                  <span class="popular-item__rank" aria-hidden="true">1</span>
+                  <div>
+                    <h3 class="popular-item__title">
+                      <a href="berita.html?id=5"
+                        >Polisi Amankan 172 Orang Usai Kerusuhan di Polresta
+                        Malang Kota</a
+                      >
+                    </h3>
+                    <div class="meta">
+                      <a href="kategori.html?kategori=daerah">Daerah</a>
+                    </div>
+                  </div>
+                </li>
+                <li class="popular-item" data-id="22">
+                  <span class="popular-item__rank" aria-hidden="true">2</span>
+                  <div>
+                    <h3 class="popular-item__title">
+                      <a href="berita.html?id=22"
+                        >Polri Gelar Sidang Etik Jenderal LSP secara In
+                        Absentia</a
+                      >
+                    </h3>
+                    <div class="meta">
+                      <a href="kategori.html?kategori=nasional">Nasional</a>
+                    </div>
+                  </div>
+                </li>
+                <li class="popular-item" data-id="20">
+                  <span class="popular-item__rank" aria-hidden="true">3</span>
+                  <div>
+                    <h3 class="popular-item__title">
+                      <a href="berita.html?id=20"
+                        >Prabowo Kritik Ekonom yang Meramal Rupiah Ambruk dalam
+                        HUT ke-62 Golkar</a
+                      >
+                    </h3>
+                    <div class="meta">
+                      <a href="kategori.html?kategori=politik">Politik</a>
+                    </div>
+                  </div>
+                </li>
+                <li class="popular-item" data-id="1">
+                  <span class="popular-item__rank" aria-hidden="true">4</span>
+                  <div>
+                    <h3 class="popular-item__title">
+                      <a href="berita.html?id=1"
+                        >BNPB: 2.505 KK Terdampak Banjir di Cilacap, 471 Jiwa
+                        Mengungsi</a
+                      >
+                    </h3>
+                    <div class="meta">
+                      <a href="kategori.html?kategori=nasional">Nasional</a>
+                    </div>
+                  </div>
+                </li>
+                <li class="popular-item" data-id="8">
+                  <span class="popular-item__rank" aria-hidden="true">5</span>
+                  <div>
+                    <h3 class="popular-item__title">
+                      <a href="berita.html?id=8"
+                        >Tren &quot;Men of Fajr&quot; Viral, Anak Muda
+                        Ramai-Ramai Salat Subuh Berjamaah di Masjid</a
+                      >
+                    </h3>
+                    <div class="meta">
+                      <a href="kategori.html?kategori=lifestyle">Lifestyle</a>
+                    </div>
+                  </div>
+                </li>
+              </ol>
+            </section>
+
+            <section class="newsletter" aria-labelledby="judul-newsletter">
+              <h2 class="newsletter__title" id="judul-newsletter">
+                Ringkasan berita pagi
+              </h2>
+              <p class="newsletter__desc">
+                Lima berita terpenting hari ini, dikirim ke email Anda setiap
+                pukul 06.00 WIB.
+              </p>
+              <form id="newsletter-form" class="newsletter__form" novalidate>
+                <label for="newsletter-email" class="sr-only"
+                  >Alamat email</label
+                >
+                <input
+                  type="email"
+                  id="newsletter-email"
+                  name="email"
+                  class="newsletter__input"
+                  placeholder="nama@email.com"
+                  autocomplete="email"
+                  required
+                />
+                <button type="submit" class="btn-red">Berlangganan</button>
+              </form>
+              <p
+                class="newsletter__msg"
+                id="newsletter-msg"
+                role="status"
+                aria-live="polite"
+              ></p>
+            </section>
+          </aside>
+        </div>
+      </div>
+
+      <!-- ---------- Berita per kategori ---------- -->
+
+      <!-- Ekonomi: satu berita besar di kiri, daftar teks di kanan -->
+      <section
+        class="container-site cat-section"
+        aria-labelledby="judul-ekonomi"
+        data-kategori="ekonomi"
+      >
+        <div class="section-head">
+          <h2 class="section-title section-title--red" id="judul-ekonomi">
+            Ekonomi
+          </h2>
+          <a href="kategori.html?kategori=ekonomi" class="link-more"
+            >Semua berita ekonomi</a
+          >
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+          <article class="md:col-span-7" data-id="13" data-kategori="ekonomi">
+            <a href="berita.html?id=13" class="cat-lead__media block">
+              <img
+                src="assets/images/berita-13-bulog-jagung-sphp.jpg"
+                alt="Direktur Utama Perum Bulog dalam kegiatan panen jagung"
+                class="w-full h-full object-cover"
+                width="1000"
+                height="563"
+                loading="lazy"
+              />
+            </a>
+            <h3 class="cat-lead__title">
+              <a href="berita.html?id=13"
+                >Bulog Salurkan 294 Ribu Ton Jagung SPHP untuk Jaga Harga
+                Telur</a
+              >
+            </h3>
+            <p class="cat-lead__desc">
+              Jagung dijual Rp5.000 per kilogram di gudang Bulog untuk membantu
+              peternak ayam petelur skala kecil.
+            </p>
+            <div class="meta">
+              <span>Muhammad Harianto</span
+              ><time datetime="2026-11-30T15:26">30 Nov 2026</time>
+            </div>
+          </article>
+          <ul class="md:col-span-5 text-list">
+            <li class="text-list__item" data-id="10">
+              <h3 class="text-list__title">
+                <a href="berita.html?id=10"
+                  >BPOM Lepas Ekspor Perdana Cendol Kaleng dari Bali ke
+                  Belanda</a
+                >
+              </h3>
+              <div class="meta">
+                <time datetime="2026-11-30T14:16">5 jam lalu</time>
+              </div>
+            </li>
+            <li class="text-list__item" data-id="3">
+              <h3 class="text-list__title">
+                <a href="berita.html?id=3"
+                  >Kemenkeu Yakin Ekonomi Indonesia 2026 Tumbuh 5,5–5,6
+                  Persen</a
+                >
+              </h3>
+              <div class="meta">
+                <time datetime="2026-11-30T14:53">4 jam lalu</time>
+              </div>
+            </li>
+            <li class="text-list__item" data-id="14">
+              <h3 class="text-list__title">
+                <a href="berita.html?id=14"
+                  >LPS Siapkan 101 Personel untuk Program Penjaminan Polis
+                  Asuransi</a
+                >
+              </h3>
+              <div class="meta">
+                <time datetime="2026-11-30T17:44">1 jam lalu</time>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Teknologi: tiga kolom setara dengan garis pemisah -->
+      <section
+        class="container-site cat-section"
+        aria-labelledby="judul-teknologi"
+        data-kategori="teknologi"
+      >
+        <div class="section-head">
+          <h2 class="section-title section-title--red" id="judul-teknologi">
+            Teknologi
+          </h2>
+          <a href="kategori.html?kategori=teknologi" class="link-more"
+            >Semua berita teknologi</a
+          >
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 tech-grid">
+          <article class="tech-card" data-id="6" data-kategori="teknologi">
+            <a href="berita.html?id=6" class="tech-card__media block">
+              <img
+                src="assets/images/berita-06-bakom-menara-pln.jpg"
+                alt="Kepala Badan Komunikasi Pemerintah Syahganda Nainggolan"
+                class="w-full h-full object-cover"
+                width="700"
+                height="467"
+                loading="lazy"
+              />
+            </a>
+            <h3 class="tech-card__title">
+              <a href="berita.html?id=6"
+                >Bakom Usul Tiang dan Menara PLN Dipakai untuk Atasi Blank Spot
+                di Daerah Bencana</a
+              >
+            </h3>
+            <div class="meta">
+              <time datetime="2026-11-30T12:59">6 jam lalu</time>
+            </div>
+          </article>
+          <article class="tech-card" data-id="15" data-kategori="teknologi">
+            <a href="berita.html?id=15" class="tech-card__media block">
+              <img
+                src="assets/images/berita-15-bakti-satria1-sumatera.jpg"
+                alt="Pekerja menyelesaikan antena stasiun bumi satelit di Aceh Besar"
+                class="w-full h-full object-cover"
+                width="700"
+                height="467"
+                loading="lazy"
+              />
+            </a>
+            <h3 class="tech-card__title">
+              <a href="berita.html?id=15"
+                >BAKTI: Internet Satelit SATRIA-1 Jaga Konektivitas Wilayah
+                Pascabencana Sumatera</a
+              >
+            </h3>
+            <div class="meta">
+              <time datetime="2026-11-30T15:46">3 jam lalu</time>
+            </div>
+          </article>
+          <article class="tech-card" data-id="16" data-kategori="teknologi">
+            <a href="berita.html?id=16" class="tech-card__media block">
+              <img
+                src="assets/images/berita-16-insiden-siber-mekari.jpg"
+                alt="Ilustrasi ketahanan siber"
+                class="w-full h-full object-cover"
+                width="700"
+                height="467"
+                loading="lazy"
+              />
+            </a>
+            <h3 class="tech-card__title">
+              <a href="berita.html?id=16"
+                >BSSN Koordinasikan Penanganan Insiden Siber yang Menimpa
+                Layanan Mekari Jurnal</a
+              >
+            </h3>
+            <div class="meta">
+              <time datetime="2026-11-29T13:09">Kemarin</time>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Olahraga: blok gelap, gambar di kiri, daftar di kanan -->
+      <section
+        class="sport-band"
+        aria-labelledby="judul-olahraga"
+        data-kategori="olahraga"
+      >
+        <div class="container-site">
+          <div class="section-head section-head--dark">
+            <h2 class="section-title section-title--light" id="judul-olahraga">
+              Olahraga
+            </h2>
+            <a
+              href="kategori.html?kategori=olahraga"
+              class="link-more link-more--light"
+              >Semua berita olahraga</a
+            >
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+            <article class="md:col-span-6" data-id="7" data-kategori="olahraga">
+              <a href="berita.html?id=7" class="sport-lead__media block">
+                <img
+                  src="assets/images/berita-07-fifa-dana-sepak-bola.jpg"
+                  alt="Kantor FIFA di Jakarta"
+                  class="w-full h-full object-cover"
+                  width="900"
+                  height="600"
+                  loading="lazy"
+                />
+              </a>
+              <h3 class="sport-lead__title">
+                <a href="berita.html?id=7"
+                  >FIFA Kucurkan Rp204 Miliar untuk Sepak Bola Indonesia pada
+                  2023–2026</a
+                >
+              </h3>
+              <div class="meta meta--light">
+                <span>Zaro Ezza Syachniar</span
+                ><time datetime="2026-11-30T15:49">30 Nov 2026</time>
+              </div>
+            </article>
+            <ul class="md:col-span-6 sport-list">
+              <li class="sport-list__item" data-id="17">
+                <h3 class="sport-list__title">
+                  <a href="berita.html?id=17"
+                    >Dewa United Hajar PSM Makassar 3-0 pada Pekan ke-11 Super
+                    League</a
+                  >
+                </h3>
+                <div class="meta meta--light">
+                  <time datetime="2026-11-28T22:12">28 Nov 2026</time>
+                </div>
+              </li>
+              <li class="sport-list__item" data-id="18">
+                <h3 class="sport-list__title">
+                  <a href="berita.html?id=18"
+                    >DPRD DKI Harap Persija Beri Kado Juara Sambut Lima Abad
+                    Jakarta</a
+                  >
+                </h3>
+                <div class="meta meta--light">
+                  <time datetime="2026-11-30T09:05">10 jam lalu</time>
+                </div>
+              </li>
+              <li class="sport-list__item" data-id="19">
+                <h3 class="sport-list__title">
+                  <a href="berita.html?id=19"
+                    >Malaysia Terbuka Tambah Cabang Olahraga SEA Games 2027 Usai
+                    Diplomasi Prabowo</a
+                  >
+                </h3>
+                <div class="meta meta--light">
+                  <time datetime="2026-11-28T20:28">28 Nov 2026</time>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ===================== FOOTER ===================== -->
+    <footer class="site-footer">
+      <div class="container-site">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+          <div class="md:col-span-5">
+            <a
+              href="index.html"
+              class="logo logo--footer"
+              aria-label="NUSANTARA NEWS, ke beranda"
+            >
+              <span class="logo__mark">NUSANTARA</span
+              ><span class="logo__sub">NEWS</span>
+            </a>
+            <p class="footer-text">
+              Portal berita independen yang menyajikan kabar dari Sabang sampai
+              Merauke dengan data yang dicek dan bahasa yang mudah dipahami.
+            </p>
+          </div>
+          <nav class="md:col-span-4" aria-label="Kategori di footer">
+            <h2 class="footer-title">Kategori</h2>
+            <ul class="footer-links footer-links--cols">
+              <li><a href="kategori.html?kategori=nasional">Nasional</a></li>
+              <li><a href="kategori.html?kategori=politik">Politik</a></li>
+              <li><a href="kategori.html?kategori=ekonomi">Ekonomi</a></li>
+              <li><a href="kategori.html?kategori=teknologi">Teknologi</a></li>
+              <li><a href="kategori.html?kategori=olahraga">Olahraga</a></li>
+              <li><a href="kategori.html?kategori=lifestyle">Lifestyle</a></li>
+              <li>
+                <a href="kategori.html?kategori=pendidikan">Pendidikan</a>
+              </li>
+              <li><a href="kategori.html?kategori=daerah">Daerah</a></li>
+            </ul>
+          </nav>
+          <nav class="md:col-span-3" aria-label="Tautan perusahaan">
+            <h2 class="footer-title">NUSANTARA NEWS</h2>
+            <ul class="footer-links">
+              <li><a href="tentang.html">Tentang kami</a></li>
+              <li><a href="pencarian.html">Cari berita</a></li>
+              <li><a href="pencarian.html?bookmark=1">Berita tersimpan</a></li>
+            </ul>
+          </nav>
+        </div>
+        <p class="footer-copy">
+          &copy; 2026 NUSANTARA NEWS. Berita dirangkum dari ANTARA, Okezone,
+          iNews, dan InfoBDG (28–30 November 2026) untuk keperluan tugas. Hak
+          cipta teks dan foto asli ada pada media sumber.
+        </p>
+      </div>
+    </footer>
+
+    <!-- Tombol kembali ke atas -->
+    <button
+      type="button"
+      class="back-to-top"
+      id="back-to-top"
+      aria-label="Kembali ke atas halaman"
+      hidden
+    >
+      <svg
+        width="20"
+        height="20"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        aria-hidden="true"
+      >
+        <path d="M12 19V5M5 12l7-7 7 7" />
+      </svg>
+    </button>
+
+    <script src="js/app.js" defer></script>
+  </body>
+</html>
