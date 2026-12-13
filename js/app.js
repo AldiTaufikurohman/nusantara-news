@@ -768,6 +768,46 @@
         ":" +
         String(d.getMinutes()).padStart(2, "0");
     });
+
+    // Tanggal yang ditulis langsung di file HTML juga ikut digeser.
+    var days = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
+    var months = [
+      "Januari", "Februari", "Maret", "April", "Mei", "Juni",
+      "Juli", "Agustus", "September", "Oktober", "November", "Desember",
+    ];
+    var pad2 = function (x) {
+      return String(x).padStart(2, "0");
+    };
+
+    Array.prototype.forEach.call(
+      document.querySelectorAll("time[datetime]"),
+      function (el) {
+        var isHeader = el.classList.contains("topbar__date");
+        var d = isHeader
+          ? getNow()
+          : new Date(new Date(el.getAttribute("datetime")).getTime() + offset);
+        var date =
+          d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate());
+
+        el.setAttribute(
+          "datetime",
+          isHeader
+            ? date
+            : date + "T" + pad2(d.getHours()) + ":" + pad2(d.getMinutes()),
+        );
+
+        if (isHeader) {
+          el.textContent =
+            days[d.getDay()] + ", " + d.getDate() + " " +
+            months[d.getMonth()] + " " + d.getFullYear();
+        } else if (el.textContent.indexOf("WIB") !== -1) {
+          el.textContent =
+            d.getDate() + " " + months[d.getMonth()].slice(0, 3) + " " +
+            d.getFullYear() + ", " + pad2(d.getHours()) + "." +
+            pad2(d.getMinutes()) + " WIB";
+        }
+      },
+    );
   })();
 
   function $(selector, root) {
@@ -858,6 +898,7 @@
 
       $$("time[datetime]").forEach(function (el) {
         var iso = el.getAttribute("datetime");
+        if (el.classList.contains("topbar__date")) return;
         if (iso && el.textContent.indexOf("WIB") === -1) {
           el.textContent = relativeTime(iso);
         }
